@@ -35,15 +35,12 @@ APPS = [
     'loopcraft',
     'mailcraft',
     'materialcraft',
-    'metriccraft',
     'notecraft',
     'pcbcraft',
     'pdfcraft',
     'photocraft',
-    'projectcraft',
     'solidcraft',
     'soundcraft',
-    'stencilcraft',
     'texturecraft',
     'vectorcraft',
     'wordcraft'
@@ -54,8 +51,6 @@ APP_REPOS = {
     'fieldcraft': 'tangency-labs/fieldcraft',
     'pcbcraft': 'tangency-labs/pcbcraft',
     'mailcraft': 'UCSLabs/mailcraft',
-    'metriccraft': 'UCSLabs/metriccraft',
-    'projectcraft': 'UCSLabs/projectcraft',
     'notecraft': 'AlienTechSoftware/notecraft',
 }
 

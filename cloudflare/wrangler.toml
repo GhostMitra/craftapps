@@ -30,10 +30,7 @@ routes = [
   { pattern = "pcbcraft.debarghaya.in", custom_domain = true },
   { pattern = "mailcraft.debarghaya.in", custom_domain = true },
   { pattern = "notecraft.debarghaya.in", custom_domain = true },
-  { pattern = "stencilcraft.debarghaya.in", custom_domain = true },
   { pattern = "loopcraft.debarghaya.in", custom_domain = true },
-  { pattern = "metriccraft.debarghaya.in", custom_domain = true },
-  { pattern = "projectcraft.debarghaya.in", custom_domain = true },
   { pattern = "apps.debarghaya.in", custom_domain = true }
 ]
 
