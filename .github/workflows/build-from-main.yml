@@ -148,7 +148,7 @@ jobs:
       - name: Install Trunk CLI
         shell: bash
         run: |
-          TRUNK_VERSION="0.21.14"
+          TRUNK_VERSION="0.22.2"
           echo "Installing Trunk v${TRUNK_VERSION}..."
           curl -fsSL "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-x86_64-unknown-linux-gnu.tar.gz" -o trunk.tar.gz
           tar -xzf trunk.tar.gz

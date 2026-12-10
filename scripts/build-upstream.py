@@ -213,6 +213,7 @@ def patch_upstream_sources(repo_path, app_name):
     # 1. PhotoCraft: Fix std::time::Instant and std::time::SystemTime panics on wasm32
     if app_name == "photocraft":
         frame_rs = repo_path / "crates" / "ui-egui" / "src" / "app" / "frame.rs"
+        patched_frame = False
         if frame_rs.exists():
             content = frame_rs.read_text(encoding="utf-8")
             target = "prefs_ui::tick(self, ctx, std::time::Instant::now());"
@@ -225,10 +226,11 @@ def patch_upstream_sources(repo_path, app_name):
             if target in content:
                 content = content.replace(target, replacement)
                 frame_rs.write_text(content, encoding="utf-8")
+                patched_frame = True
                 print("[photocraft] Patched frame.rs to omit Instant::now() on wasm32")
 
         save_rs = repo_path / "crates" / "ui-egui" / "src" / "prefs" / "prefs_ui" / "save.rs"
-        if save_rs.exists():
+        if patched_frame and save_rs.exists():
             content = save_rs.read_text(encoding="utf-8")
             old_fn = "pub fn tick(app: &mut PhotocraftApp, ctx: &egui::Context, now: Instant) {"
             if old_fn in content and '#[cfg(target_arch = "wasm32")]\npub fn tick' not in content:
