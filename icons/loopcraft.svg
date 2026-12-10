@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- LoopCraft application icon (Storytold): Music production studio and beat maker.
+       Palette: Violet/Indigo #7c3aed / #5b21b6, paper #efe9dc, ink #0b0b0c, pad accents -->
+  <defs>
+    <clipPath id="tile-loop"><rect width="512" height="512" rx="112"/></clipPath>
+    <linearGradient id="loop-bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#tile-loop)">
+    <rect width="512" height="512" fill="url(#loop-bg)"/>
+    <g transform="rotate(-4 256 256)" stroke="#0b0b0c" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Beat pad controller chassis -->
+      <rect x="88" y="96" width="336" height="320" rx="22" fill="#efe9dc" stroke-width="14"/>
+      <!-- 3x3 step/pad grid -->
+      <rect x="122" y="130" width="76" height="76" rx="12" fill="#f43f5e" stroke-width="10"/>
+      <rect x="218" y="130" width="76" height="76" rx="12" fill="#f59e0b" stroke-width="10"/>
+      <rect x="314" y="130" width="76" height="76" rx="12" fill="#38bdf8" stroke-width="10"/>
+
+      <rect x="122" y="222" width="76" height="76" rx="12" fill="#10b981" stroke-width="10"/>
+      <rect x="218" y="222" width="76" height="76" rx="12" fill="#8b5cf6" stroke-width="10"/>
+      <rect x="314" y="222" width="76" height="76" rx="12" fill="#f43f5e" stroke-width="10"/>
+
+      <rect x="122" y="314" width="76" height="68" rx="12" fill="#38bdf8" stroke-width="10"/>
+      <rect x="218" y="314" width="76" height="68" rx="12" fill="#10b981" stroke-width="10"/>
+      <rect x="314" y="314" width="76" height="68" rx="12" fill="#f59e0b" stroke-width="10"/>
+    </g>
+  </g>
+</svg>

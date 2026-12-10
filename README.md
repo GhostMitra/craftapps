@@ -1,6 +1,6 @@
 # CraftOS &mdash; Web Desktop Studio 🖥️🎨
 
-> **A desktop-grade Web OS and creative workspace powered by Rust and WebAssembly, running 22 creative, engineering, and productivity applications in floating resizable windows on Firebase Hosting and Cloudflare Workers.**
+> **A desktop-grade Web OS and creative workspace powered by Rust and WebAssembly, running 26 creative, engineering, and productivity applications in floating resizable windows on Firebase Hosting and Cloudflare Workers.**
 
 ![Rust](https://img.shields.io/badge/Language-Rust-dea584?style=flat-square&logo=rust&logoColor=white)
 ![WebAssembly](https://img.shields.io/badge/Technology-WebAssembly-654ff0?style=flat-square&logo=webassembly&logoColor=white)
@@ -16,7 +16,7 @@
 
 **CraftOS** turns your web browser into a full-featured desktop environment with floating, draggable, and resizable application windows, a frosted-glass taskbar/dock, desktop icons, live system tray, and an application launcher.
 
-Every application in the suite is compiled directly from upstream source repositories (`storytold/*`, `tangency-labs/*`, `UCS-Care-Group/*`, and `AlienTechSoftware/*`) into high-performance **WebAssembly** with native-level hardware acceleration (WebGPU / WebGL).
+Every application in the suite is compiled directly from upstream source repositories (`storytold/*`, `tangency-labs/*`, `UCSLabs/*`, and `AlienTechSoftware/*`) into high-performance **WebAssembly** with native-level hardware acceleration (WebGPU / WebGL).
 
 ---
 
@@ -28,7 +28,7 @@ Every application in the suite is compiled directly from upstream source reposit
   - 🟡 **Minimize (−):** Minimizes the application down to the taskbar pill.
   - 🟢 **Maximize (⤢):** Expands the application to occupy the full desktop screen.
 - **Frosted-Glass Taskbar / Dock:**
-  - **Start Menu ("CraftOS"):** Search and launch any of the 22 applications with instant keyboard filtering.
+  - **Start Menu ("CraftOS"):** Search and launch any of the 26 applications with instant keyboard filtering.
   - **Task Switcher:** Click running taskbar pills to focus, restore, or minimize windows.
   - **System Tray:** Live digital clock, active memory/process monitor, wallpaper switcher, and desktop fullscreen toggle.
 - **Strictly On-Demand Lazy Loading (0 MB idle):** Zero heavy WebAssembly binaries (12–56 MB each) are loaded on startup. An application is only fetched when you open its window.
@@ -60,8 +60,12 @@ Every application in the suite is compiled directly from upstream source reposit
 | **Craft Anything** | [`craft-anything.debarghaya.in`](https://craft-anything.debarghaya.in/) | [`/craft-anything/`](https://craftapps.web.app/craft-anything/) | [`storytold/craft-anything`](https://github.com/storytold/craft-anything) | **Software & AI Crafting** | Inspect any app or site, understand how it works, and craft your own |
 | **AniCraft** | [`anicraft.debarghaya.in`](https://anicraft.debarghaya.in/) | [`/anicraft/`](https://craftapps.web.app/anicraft/) | [`storytold/anicraft`](https://github.com/storytold/anicraft) | **Adobe Animate / OpenToonz** | 2D vector animation editor, keyframe timeline, sprite rigging |
 | **PcbCraft** | [`pcbcraft.debarghaya.in`](https://pcbcraft.debarghaya.in/) | [`/pcbcraft/`](https://craftapps.web.app/pcbcraft/) | [`tangency-labs/pcbcraft`](https://github.com/tangency-labs/pcbcraft) | **KiCad / Altium Designer** | Schematic capture, multi-layer PCB layout, autorouter, DRC, Gerber/KiCad export |
-| **MailCraft** | [`mailcraft.debarghaya.in`](https://mailcraft.debarghaya.in/) | [`/mailcraft/`](https://craftapps.web.app/mailcraft/) | [`UCS-Care-Group/mailcraft`](https://github.com/UCS-Care-Group/mailcraft) | **Microsoft Outlook** | Clean-room email, shared calendar, contacts, IMAP/M365 client |
+| **MailCraft** | [`mailcraft.debarghaya.in`](https://mailcraft.debarghaya.in/) | [`/mailcraft/`](https://craftapps.web.app/mailcraft/) | [`UCSLabs/mailcraft`](https://github.com/UCSLabs/mailcraft) | **Microsoft Outlook** | Clean-room email, shared calendar, contacts, IMAP/M365 client |
 | **NoteCraft** | [`notecraft.debarghaya.in`](https://notecraft.debarghaya.in/) | [`/notecraft/`](https://craftapps.web.app/notecraft/) | [`AlienTechSoftware/notecraft`](https://github.com/AlienTechSoftware/notecraft) | **Microsoft OneNote** | Clean-room note taking, notebooks, ink & organization |
+| **StencilCraft** | [`stencilcraft.debarghaya.in`](https://stencilcraft.debarghaya.in/) | [`/stencilcraft/`](https://craftapps.web.app/stencilcraft/) | [`storytold/stencilcraft`](https://github.com/storytold/stencilcraft) | **Cricut Design Space** | Precision cutting prep, mat layout & stencil craft studio |
+| **LoopCraft** | [`loopcraft.debarghaya.in`](https://loopcraft.debarghaya.in/) | [`/loopcraft/`](https://craftapps.web.app/loopcraft/) | [`storytold/loopcraft`](https://github.com/storytold/loopcraft) | **FL Studio / Ableton** | Music production studio, step sequencer & beat maker |
+| **MetricCraft** | [`metriccraft.debarghaya.in`](https://metriccraft.debarghaya.in/) | [`/metriccraft/`](https://craftapps.web.app/metriccraft/) | [`UCSLabs/metriccraft`](https://github.com/UCSLabs/metriccraft) | **Microsoft Power BI** | Business intelligence authoring, DAX analytics & dashboards |
+| **ProjectCraft** | [`projectcraft.debarghaya.in`](https://projectcraft.debarghaya.in/) | [`/projectcraft/`](https://craftapps.web.app/projectcraft/) | [`UCSLabs/projectcraft`](https://github.com/UCSLabs/projectcraft) | **Microsoft Project** | Project scheduling, Gantt & PERT charts, critical path (CPM) |
 | **CraftOS Portal** | [`apps.debarghaya.in`](https://apps.debarghaya.in/) | [`/`](https://craftapps.web.app/) | &mdash; | **Web Desktop OS** | Central desktop workspace and application launcher |
 
 ---

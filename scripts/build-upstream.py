@@ -31,14 +31,18 @@ APPS = [
     'filmcraft',
     'gridcraft',
     'lightcraft',
+    'loopcraft',
     'mailcraft',
     'materialcraft',
+    'metriccraft',
     'notecraft',
     'pcbcraft',
     'pdfcraft',
     'photocraft',
+    'projectcraft',
     'solidcraft',
     'soundcraft',
+    'stencilcraft',
     'texturecraft',
     'vectorcraft',
     'wordcraft'
@@ -48,7 +52,9 @@ APP_REPOS = {
     'solidcraft': 'tangency-labs/solidcraft',
     'fieldcraft': 'tangency-labs/fieldcraft',
     'pcbcraft': 'tangency-labs/pcbcraft',
-    'mailcraft': 'UCS-Care-Group/mailcraft',
+    'mailcraft': 'UCSLabs/mailcraft',
+    'metriccraft': 'UCSLabs/metriccraft',
+    'projectcraft': 'UCSLabs/projectcraft',
     'notecraft': 'AlienTechSoftware/notecraft',
 }
 
@@ -65,14 +71,18 @@ APP_FONTS = {
     'filmcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', False),
     'gridcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', False),
     'lightcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', True),
+    'loopcraft': ('', False),
     'mailcraft': ('', False),
     'materialcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', False),
+    'metriccraft': ('', False),
     'notecraft': ('', False),
     'pcbcraft': ('', False),
     'pdfcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', False),
     'photocraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', False),
+    'projectcraft': ('', False),
     'solidcraft': ('', False),
     'soundcraft': ('', False),
+    'stencilcraft': ('', False),
     'texturecraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', False),
     'vectorcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', True),
     'wordcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', True),
@@ -419,6 +429,9 @@ fi'''
 
         print(f"[{app_name}] Building web target using trunk in {web_dir}...")
         if app_name == "fieldcraft":
+            env["CARGO_PROFILE_RELEASE_DEBUG"] = "0"
+            env["CARGO_PROFILE_RELEASE_STRIP"] = "debuginfo"
+            env["CARGO_INCREMENTAL"] = "0"
             idx_html = web_dir / "index.html"
             if idx_html.exists():
                 idx_text = idx_html.read_text(encoding="utf-8")

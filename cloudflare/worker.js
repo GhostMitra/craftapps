@@ -38,6 +38,10 @@ const CRAFT_APPS = [
   'pcbcraft',
   'mailcraft',
   'notecraft',
+  'stencilcraft',
+  'loopcraft',
+  'metriccraft',
+  'projectcraft',
 ];
 
 const APP_ALIASES = {
