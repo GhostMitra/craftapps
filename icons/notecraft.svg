@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- NoteCraft application icon (AlienTechSoftware): Open-source, clean-room Microsoft OneNote reimplementation in Rust.
+       Palette: OneNote purple #7719aa / #9333ea, paper #efe9dc, ink #0b0b0c, tab accents -->
+  <defs>
+    <clipPath id="tile-note"><rect width="512" height="512" rx="112"/></clipPath>
+    <linearGradient id="note-bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#6b21a8"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#tile-note)">
+    <rect width="512" height="512" fill="url(#note-bg)"/>
+    <g transform="rotate(-4 256 256)" stroke="#0b0b0c" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Section tabs on right edge -->
+      <rect x="358" y="108" width="56" height="68" rx="10" fill="#f59e0b" stroke-width="10"/>
+      <rect x="358" y="188" width="56" height="68" rx="10" fill="#10b981" stroke-width="10"/>
+      <rect x="358" y="268" width="56" height="68" rx="10" fill="#38bdf8" stroke-width="10"/>
+      <rect x="358" y="348" width="56" height="68" rx="10" fill="#f43f5e" stroke-width="10"/>
+
+      <!-- Main notebook page -->
+      <rect x="112" y="84" width="268" height="352" rx="18" fill="#efe9dc" stroke-width="14"/>
+
+      <!-- Ruled lines -->
+      <g stroke="#c084fc" stroke-width="8">
+        <line x1="154" y1="168" x2="342" y2="168"/>
+        <line x1="154" y1="220" x2="342" y2="220"/>
+        <line x1="154" y1="272" x2="342" y2="272"/>
+        <line x1="154" y1="324" x2="342" y2="324"/>
+        <line x1="154" y1="376" x2="296" y2="376"/>
+      </g>
+
+      <!-- Purple spine / N badge -->
+      <rect x="84" y="128" width="144" height="256" rx="18" fill="#7719aa" stroke-width="14"/>
+      <path d="M126 320 V192 L186 320 V192" fill="none" stroke="#efe9dc" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

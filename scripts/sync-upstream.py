@@ -34,6 +34,7 @@ APPS = [
     'lightcraft',
     'mailcraft',
     'materialcraft',
+    'notecraft',
     'pcbcraft',
     'pdfcraft',
     'photocraft',
@@ -49,6 +50,7 @@ APP_REPOS = {
     'fieldcraft': 'tangency-labs/fieldcraft',
     'pcbcraft': 'tangency-labs/pcbcraft',
     'mailcraft': 'UCS-Care-Group/mailcraft',
+    'notecraft': 'AlienTechSoftware/notecraft',
 }
 
 ROOT_DIR = Path(__file__).resolve().parent.parent

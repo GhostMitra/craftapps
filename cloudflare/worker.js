@@ -37,6 +37,7 @@ const CRAFT_APPS = [
   'anicraft',
   'pcbcraft',
   'mailcraft',
+  'notecraft',
 ];
 
 const APP_ALIASES = {

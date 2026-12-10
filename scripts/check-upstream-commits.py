@@ -31,6 +31,7 @@ APP_METADATA = {
     'lightcraft': {'fonts_ref': 'b076417b5880bd4154bd22f00695b1d28c6bea83', 'web_fonts': True},
     'mailcraft': {'repo': 'UCS-Care-Group/mailcraft', 'fonts_ref': '', 'web_fonts': False},
     'materialcraft': {'fonts_ref': 'b076417b5880bd4154bd22f00695b1d28c6bea83', 'web_fonts': False},
+    'notecraft': {'repo': 'AlienTechSoftware/notecraft', 'fonts_ref': '', 'web_fonts': False},
     'pcbcraft': {'repo': 'tangency-labs/pcbcraft', 'fonts_ref': '', 'web_fonts': False},
     'pdfcraft': {'fonts_ref': 'b076417b5880bd4154bd22f00695b1d28c6bea83', 'web_fonts': False},
     'photocraft': {'fonts_ref': 'b076417b5880bd4154bd22f00695b1d28c6bea83', 'web_fonts': False},

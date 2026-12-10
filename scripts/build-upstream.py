@@ -33,6 +33,7 @@ APPS = [
     'lightcraft',
     'mailcraft',
     'materialcraft',
+    'notecraft',
     'pcbcraft',
     'pdfcraft',
     'photocraft',
@@ -48,6 +49,7 @@ APP_REPOS = {
     'fieldcraft': 'tangency-labs/fieldcraft',
     'pcbcraft': 'tangency-labs/pcbcraft',
     'mailcraft': 'UCS-Care-Group/mailcraft',
+    'notecraft': 'AlienTechSoftware/notecraft',
 }
 
 # Upstream font reference commits mapped from official release workflows
@@ -65,6 +67,7 @@ APP_FONTS = {
     'lightcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', True),
     'mailcraft': ('', False),
     'materialcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', False),
+    'notecraft': ('', False),
     'pcbcraft': ('', False),
     'pdfcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', False),
     'photocraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', False),
@@ -348,7 +351,22 @@ def build_app(app_name, repo_path, fonts_dir=None, skip_build=False, commit_sha=
         env["CRAFT_I18N_REQUIRED"] = "1"
 
     package_sh = repo_path / "packaging" / "web" / "package.sh"
-    if package_sh.exists():
+    if app_name == "notecraft" and (repo_path / ".github" / "web-build" / "apply-web-diff.py").exists():
+        # NoteCraft applies web patches before building apps/notecraft-web with Trunk
+        for patch_step in [
+            [sys.executable, ".github/web-build/apply-web-diff.py", ".", ".github/web-build/web.diff"],
+            [sys.executable, ".github/web-build/apply-web-patches.py", ".", ".github/web-build/patches.yaml"],
+        ]:
+            res = subprocess.run(patch_step, cwd=str(repo_path), env=env)
+            if res.returncode != 0:
+                raise RuntimeError(f"[{app_name}] Web patch step failed: {' '.join(patch_step)}")
+        web_dir = repo_path / "apps" / "notecraft-web"
+        dist_target = repo_path / "dist" / "web"
+        print(f"[{app_name}] Building web target using trunk in {web_dir}...")
+        res = subprocess.run(["trunk", "build", "--release", "--public-url", "./", "--dist", str(dist_target)], cwd=str(web_dir), env=env)
+        if res.returncode != 0:
+            raise RuntimeError(f"[{app_name}] Trunk build failed with exit code {res.returncode}")
+    elif package_sh.exists():
         # Upstream bugfix: Ensure wasm-bindgen snippets (eframe inline JS) are bundled into package zip
         try:
             sh_content = package_sh.read_text(encoding="utf-8")
