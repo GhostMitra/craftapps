@@ -2,11 +2,9 @@ name = "craftapps-proxy"
 main = "worker.js"
 compatibility_date = "2024-01-01"
 
-[vars]
-BUILD_ID = "main"
-
 # Automatically bind Custom Domains for all CraftApps on debarghaya.in
 # Cloudflare automatically creates DNS records and provisions SSL certificates
+# Note: top-level `routes` MUST appear before `[vars]` in TOML!
 routes = [
   { pattern = "wordcraft.debarghaya.in", custom_domain = true },
   { pattern = "photocraft.debarghaya.in", custom_domain = true },
@@ -34,3 +32,6 @@ routes = [
   { pattern = "notecraft.debarghaya.in", custom_domain = true },
   { pattern = "apps.debarghaya.in", custom_domain = true }
 ]
+
+[vars]
+BUILD_ID = "main"
