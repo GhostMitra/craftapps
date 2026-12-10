@@ -147,8 +147,11 @@ jobs:
 
       - name: Install Trunk CLI
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TRUNK_VERSION="0.22.2"
+          TRUNK_TAG=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/trunk-rs/trunk/releases/latest" | python3 -c "import sys,json; print(json.load(sys.stdin)['tag_name'])" 2>/dev/null || echo "v0.22.2")
+          TRUNK_VERSION="${TRUNK_TAG#v}"
           echo "Installing Trunk v${TRUNK_VERSION}..."
           curl -fsSL "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-x86_64-unknown-linux-gnu.tar.gz" -o trunk.tar.gz
           tar -xzf trunk.tar.gz
