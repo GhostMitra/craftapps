@@ -369,9 +369,18 @@ def build_app(app_name, repo_path, fonts_dir=None, skip_build=False, commit_sha=
         if res.returncode != 0:
             raise RuntimeError(f"[{app_name}] Trunk build failed with exit code {res.returncode}")
     elif package_sh.exists():
-        # Upstream bugfix: Ensure wasm-bindgen snippets (eframe inline JS) are bundled into package zip
+        # Upstream bugfix:
+        # 1. Ensure wasm-bindgen snippets (eframe inline JS) are bundled into package zip
+        # 2. Trunk 0.22.2+ can hash .js and _bg.wasm independently, so fall back to any *.js in $APP
         try:
             sh_content = package_sh.read_text(encoding="utf-8")
+            changed = False
+            if 'GLUE="$APP/$STEM.js"' in sh_content and 'find "$APP" -maxdepth 1' not in sh_content:
+                sh_content = sh_content.replace(
+                    'GLUE="$APP/$STEM.js"',
+                    'GLUE="$APP/$STEM.js"\nif [[ ! -f "$GLUE" ]]; then GLUE="$(find "$APP" -maxdepth 1 -name \'*.js\' | head -n 1)"; fi'
+                )
+                changed = True
             if 'cp "$GLUE"' in sh_content and 'APP/snippets' not in sh_content:
                 snippet_patch = '''cp "$GLUE" "$WORK/$NAME/app/photocraft-web.js"
 if [[ -d "$APP/snippets" ]]; then
@@ -382,10 +391,12 @@ if [[ -d "$BOOT/snippets" ]]; then
   cp -R "$BOOT/snippets" "$WORK/$NAME/"
 fi'''
                 sh_content = sh_content.replace('cp "$GLUE" "$WORK/$NAME/app/photocraft-web.js"', snippet_patch)
+                changed = True
+            if changed:
                 package_sh.write_text(sh_content, encoding="utf-8")
-                print(f"[{app_name}] Patched package.sh to bundle wasm-bindgen snippets")
+                print(f"[{app_name}] Patched package.sh for Trunk 0.22.2+ glue & wasm-bindgen snippets")
         except Exception as e:
-            print(f"[{app_name}] Notice: package.sh snippet check: {e}")
+            print(f"[{app_name}] Notice: package.sh patch check: {e}")
 
         cmd = ["bash", "packaging/web/package.sh"]
         if skip_build:
@@ -407,6 +418,14 @@ fi'''
                 raise FileNotFoundError(f"[{app_name}] Missing packaging script or web app directory in {repo_path}")
 
         print(f"[{app_name}] Building web target using trunk in {web_dir}...")
+        if app_name == "fieldcraft":
+            idx_html = web_dir / "index.html"
+            if idx_html.exists():
+                idx_text = idx_html.read_text(encoding="utf-8")
+                new_idx = re.sub(r'\sdata-wasm-opt(?:-[a-z-]+)?="[^"]*"', '', idx_text)
+                if new_idx != idx_text:
+                    idx_html.write_text(new_idx, encoding="utf-8")
+                    print(f"[{app_name}] Disabled wasm-opt in index.html to avoid runner timeout on 140MB+ wasm")
         dist_target = repo_path / "dist" / "web"
         trunk_cmd = ["trunk", "build", "--release", "--public-url", "./", "--dist", str(dist_target)]
         result = subprocess.run(trunk_cmd, cwd=str(web_dir), env=env)
