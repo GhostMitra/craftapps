@@ -172,8 +172,8 @@ def inject_commit_version(repo_path, commit_sha, app_name):
         except Exception:
             pass
 
-    if not sha:
-        return "", ""
+    if not sha or app_name == "mailcraft":
+        return sha or "", ""
 
     short_sha = sha[:7]
     cargo_toml = repo_path / "Cargo.toml"
@@ -319,6 +319,18 @@ def build_app(app_name, repo_path, fonts_dir=None, skip_build=False, commit_sha=
     env["MATERIALCRAFT_WEB_MAX_FILE_BYTES"] = "52428800"
     env["MAX_FILE_BYTES"] = "52428800"
 
+    # Reduce linker memory & build time on heavy WASM apps that otherwise OOM/timeout on 16GB runners
+    if app_name in ("fieldcraft", "solidcraft", "vectorcraft"):
+        env["CARGO_PROFILE_RELEASE_DEBUG"] = "0"
+        env["CARGO_PROFILE_RELEASE_STRIP"] = "debuginfo"
+        env["CARGO_INCREMENTAL"] = "0"
+        for idx_html in repo_path.glob("apps/*/index.html"):
+            idx_text = idx_html.read_text(encoding="utf-8")
+            new_idx = re.sub(r'\sdata-wasm-opt(?:-[a-z-]+)?="[^"]*"', '', idx_text)
+            if new_idx != idx_text:
+                idx_html.write_text(new_idx, encoding="utf-8")
+                print(f"[{app_name}] Stripped data-wasm-opt in {idx_html.relative_to(repo_path)} to avoid runner OOM/timeout")
+
     # Bake commit SHA provenance into environment variables
     if sha:
         env[f"{app_upper}_BUILD_SHA"] = sha
@@ -420,17 +432,6 @@ fi'''
                 raise FileNotFoundError(f"[{app_name}] Missing packaging script or web app directory in {repo_path}")
 
         print(f"[{app_name}] Building web target using trunk in {web_dir}...")
-        if app_name == "fieldcraft":
-            env["CARGO_PROFILE_RELEASE_DEBUG"] = "0"
-            env["CARGO_PROFILE_RELEASE_STRIP"] = "debuginfo"
-            env["CARGO_INCREMENTAL"] = "0"
-            idx_html = web_dir / "index.html"
-            if idx_html.exists():
-                idx_text = idx_html.read_text(encoding="utf-8")
-                new_idx = re.sub(r'\sdata-wasm-opt(?:-[a-z-]+)?="[^"]*"', '', idx_text)
-                if new_idx != idx_text:
-                    idx_html.write_text(new_idx, encoding="utf-8")
-                    print(f"[{app_name}] Disabled wasm-opt in index.html to avoid runner timeout on 140MB+ wasm")
         dist_target = repo_path / "dist" / "web"
         trunk_cmd = ["trunk", "build", "--release", "--public-url", "./", "--dist", str(dist_target)]
         result = subprocess.run(trunk_cmd, cwd=str(web_dir), env=env)
