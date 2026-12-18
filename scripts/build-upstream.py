@@ -323,6 +323,9 @@ def build_app(app_name, repo_path, fonts_dir=None, skip_build=False, commit_sha=
     if app_name in ("fieldcraft", "solidcraft", "vectorcraft"):
         env["CARGO_PROFILE_RELEASE_DEBUG"] = "0"
         env["CARGO_PROFILE_RELEASE_STRIP"] = "debuginfo"
+        env["CARGO_PROFILE_RELEASE_LTO"] = "false"
+        env["CARGO_PROFILE_RELEASE_OPT_LEVEL"] = "2"
+        env["CARGO_BUILD_JOBS"] = "2"
         env["CARGO_INCREMENTAL"] = "0"
         for idx_html in repo_path.glob("apps/*/index.html"):
             idx_text = idx_html.read_text(encoding="utf-8")
