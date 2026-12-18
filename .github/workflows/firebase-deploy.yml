@@ -24,6 +24,11 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       - name: Restore Persistent Web Distribution Cache
         uses: actions/cache/restore@v4
         id: dist-cache
@@ -32,6 +37,11 @@ jobs:
           key: craftapps-dist-${{ github.run_id }}
           restore-keys: |
             craftapps-dist-
+
+      - name: Backfill Missing Apps from Releases/Artifacts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync-upstream.py --fill-missing
 
       - name: Prepare Root Portal Shell
         shell: bash

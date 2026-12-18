@@ -204,7 +204,7 @@ jobs:
         with:
           name: app-${{ matrix.app }}
           path: output/${{ matrix.app }}/
-          retention-days: 1
+          retention-days: 14
 
   deploy:
     name: Assemble & Deploy to Firebase
@@ -255,6 +255,11 @@ jobs:
               fi
             done
           fi
+
+      - name: Backfill Missing Apps from Releases/Artifacts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync-upstream.py --fill-missing
 
       - name: Prepare Root Portal Shell
         shell: bash
