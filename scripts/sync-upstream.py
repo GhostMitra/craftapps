@@ -41,6 +41,7 @@ APPS = [
     'photocraft',
     'solidcraft',
     'soundcraft',
+    'stencilcraft',
     'texturecraft',
     'vectorcraft',
     'wordcraft'

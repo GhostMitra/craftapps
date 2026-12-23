@@ -40,6 +40,7 @@ APPS = [
     'photocraft',
     'solidcraft',
     'soundcraft',
+    'stencilcraft',
     'texturecraft',
     'vectorcraft',
     'wordcraft'
@@ -75,6 +76,7 @@ APP_FONTS = {
     'photocraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', False),
     'solidcraft': ('', False),
     'soundcraft': ('', False),
+    'stencilcraft': ('', False),
     'texturecraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', False),
     'vectorcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', True),
     'wordcraft': ('b076417b5880bd4154bd22f00695b1d28c6bea83', True),
